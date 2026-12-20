@@ -1,6 +1,7 @@
 pandas
 langchain
 langchain-google-genai
+langchain-classic
 fastapi
 uvicorn
 python-dotenv
