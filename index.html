@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltAI Store — Modern Electronics &amp; AI Shopping Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M17.5 5 8 18h7l-1 9 10-13h-7l.5-9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <meta name="description" content="Explore curated electronics from our live catalog with real-time search, ratings, and a Gemini-powered AI Shopping Assistant.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-inner">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live catalog connected to FastAPI &middot; Gemini &amp; LangChain AI Shopping Assistant ready</span>
+            <a href="#ai-assistant" class="announcement-link">Ask AI &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Sticky Glass Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand" aria-label="VoltAI Store Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/>
+                    </svg>
+                </span>
+                <span class="brand-text">Volt<span class="brand-accent">AI</span></span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+                <a href="#featured">Featured</a>
+                <a href="#catalog">Catalog</a>
+                <a href="#ai-assistant">AI Assistant</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="nav-search-btn" id="nav-search-trigger" aria-label="Search products">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="nav-search-label">Search...</span>
+                    <kbd class="kbd">/</kbd>
+                </button>
+
+                <button type="button" class="cart-btn" id="cart-toggle" aria-label="Open shopping cart">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg-grid" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span>AI-Powered Electronics Flagship</span>
+                    </div>
+                    <h1>Smarter tech.<br>Found in <span class="hero-gradient">seconds.</span></h1>
+                    <p class="hero-subtitle">
+                        Browse real electronics, compare verified customer ratings and pricing, and get instant personalized recommendations from our Gemini &amp; LangChain shopping assistant.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Explore Catalog</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#ai-assistant" class="btn btn-glass">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                            </svg>
+                            <span>Ask AI Assistant</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats" aria-label="Live catalog statistics">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-products">&mdash;</span>
+                            <span class="stat-label">Real Products</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-categories">&mdash;</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-rating">&mdash;</span>
+                            <span class="stat-label">Avg. Rating</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-price-range">&mdash;</span>
+                            <span class="stat-label">Price Range</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Real Product Showcase (populated from /products) -->
+                <div class="hero-showcase" id="hero-showcase" aria-live="polite">
+                    <div class="showcase-skeleton">
+                        <div class="skeleton-box" style="height: 280px;"></div>
+                        <div class="skeleton-line" style="width: 45%; margin-top: 16px;"></div>
+                        <div class="skeleton-line" style="width: 85%; margin-top: 10px;"></div>
+                        <div class="skeleton-line" style="width: 60%; margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Highlights Strip (populated from real top-rated / most-reviewed products) -->
+        <section class="section featured-section" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Curated from Dataset</span>
+                        <h2>Top-Rated Picks</h2>
+                    </div>
+                    <a href="#catalog" class="section-link">View full catalog &rarr;</a>
+                </div>
+                <div class="featured-grid" id="featured-list">
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Product Catalog -->
+        <section class="section catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header catalog-header">
+                    <div>
+                        <span class="section-eyebrow">Live Electronics Catalog</span>
+                        <h2>Explore Products</h2>
+                    </div>
+                    <p class="results-summary" id="results-summary">Loading products...</p>
+                </div>
+
+                <!-- Search, Category & Filter Toolbar -->
+                <div class="catalog-toolbar">
+                    <div class="search-row">
+                        <div class="search-box">
+                            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <input
+                                type="search"
+                                id="search-input"
+                                placeholder="Search headphones, laptops, cables, cameras, brands..."
+                                autocomplete="off"
+                                aria-label="Search electronics products"
+                            >
+                            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path d="M18 6 6 18M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="filter-controls">
+                            <select id="price-filter" class="control-select" aria-label="Filter by price range">
+                                <option value="all">All Prices</option>
+                                <option value="0-25">Under $25</option>
+                                <option value="25-100">$25 &ndash; $100</option>
+                                <option value="100-300">$100 &ndash; $300</option>
+                                <option value="300-99999">$300+</option>
+                            </select>
+
+                            <select id="sort-select" class="control-select" aria-label="Sort products">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="rating_desc">Top Rated</option>
+                                <option value="reviews_desc">Most Reviewed</option>
+                                <option value="price_asc">Price: Low to High</option>
+                                <option value="price_desc">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Category Pills -->
+                    <div class="category-pills" id="category-pills" role="tablist" aria-label="Product categories">
+                        <button type="button" class="pill active" data-category="all">All Products</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="product-list" aria-live="polite">
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                    <div class="product-skeleton-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </div>
+                    <h3>No matching products found</h3>
+                    <p>Try a different keyword or price range, or ask our AI Shopping Assistant to find the closest match.</p>
+                    <div class="empty-actions">
+                        <button type="button" class="btn btn-secondary" id="reset-filters-btn">Clear Filters</button>
+                        <button type="button" class="btn btn-primary" id="ask-ai-empty-btn">Ask AI Instead</button>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more-wrap" id="load-more-wrap" hidden>
+                    <button type="button" class="btn btn-secondary btn-load-more" id="load-more-btn">
+                        Load More Products
+                    </button>
+                    <p class="load-more-meta" id="load-more-meta"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Embedded AI Shopping Assistant Section -->
+        <section class="section ai-section" id="ai-assistant">
+            <div class="container">
+                <div class="ai-layout">
+                    <div class="ai-info">
+                        <div class="ai-badge">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span>Gemini + LangChain Backend</span>
+                        </div>
+                        <h2>Your personal AI Shopping Assistant.</h2>
+                        <p class="ai-desc">
+                            Describe what you need, your budget, or preferred features. The assistant queries our real electronics dataset via FastAPI <code>/chat</code> and returns verified matches with prices and ratings.
+                        </p>
+
+                        <div class="ai-features">
+                            <div class="ai-feature-item">
+                                <span class="ai-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Grounded in real data</strong>
+                                    <span>Recommends strictly from <code>products.csv</code></span>
+                                </div>
+                            </div>
+                            <div class="ai-feature-item">
+                                <span class="ai-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Instant budget matching</strong>
+                                    <span>Filter naturally by price, brand, or category</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="suggested-prompts">
+                            <p class="prompts-label">Try asking:</p>
+                            <div class="prompt-chips">
+                                <button type="button" class="prompt-chip" data-prompt="Recommend Bluetooth speakers under $100">Bluetooth speakers under $100</button>
+                                <button type="button" class="prompt-chip" data-prompt="Best rated MacBook accessories">Top MacBook accessories</button>
+                                <button type="button" class="prompt-chip" data-prompt="Show memory cards and SSD storage">Memory cards &amp; storage</button>
+                                <button type="button" class="prompt-chip" data-prompt="Affordable cables and chargers under $25">Cables under $25</button>
+                                <button type="button" class="prompt-chip" data-prompt="Top rated cameras and photo gear">Top camera gear</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-panel">
+                        <div class="chat-header">
+                            <div class="chat-header-info">
+                                <div class="chat-avatar" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3>VoltAI Assistant</h3>
+                                    <p><span class="live-dot small" aria-hidden="true"></span> Connected to <code>/chat</code></p>
+                                </div>
+                            </div>
+                            <button type="button" class="chat-clear-btn" id="clear-chat-btn" title="Clear conversation">
+                                Clear Chat
+                            </button>
+                        </div>
+
+                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="AI chat conversation">
+                            <div class="msg msg-ai">
+                                <div class="msg-avatar" aria-hidden="true">AI</div>
+                                <div class="msg-bubble">
+                                    <p>Hello! I&rsquo;m your AI Electronics Shopping Assistant. Tell me what device, accessory, or budget you have in mind and I&rsquo;ll pull real matches from our store.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="chat-input-bar" id="chat-form">
+                            <input
+                                type="text"
+                                id="question"
+                                placeholder="Ask about electronics, prices, or ratings..."
+                                autocomplete="off"
+                                aria-label="Ask AI shopping assistant"
+                            >
+                            <button type="submit" class="chat-send-btn" id="send-btn" aria-label="Send message">
+                                <span>Send</span>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 2 11 13"/>
+                                    <path d="m22 2-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#top" class="brand brand-light">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">Volt<span class="brand-accent">AI</span></span>
+                </a>
+                <p>One-page Electronics AI E-Commerce storefront powered by FastAPI, LangChain, Gemini, and real product data from <code>products.csv</code>.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#featured">Featured</a>
+                <a href="#catalog">Catalog</a>
+                <a href="#ai-assistant">AI Assistant</a>
+            </div>
+
+            <div class="footer-tech">
+                <span>FastAPI</span>
+                <span>Gemini</span>
+                <span>LangChain</span>
+                <span>HTML/CSS/JS</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick-Access AI Button -->
+    <a href="#ai-assistant" class="fab-ai" id="fab-ai" aria-label="Jump to AI Shopping Assistant">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+        </svg>
+        <span>Ask AI</span>
+    </a>
+
+    <!-- Product Quick-View Modal -->
+    <div class="modal-backdrop" id="product-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close product details">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+        <div class="drawer-header">
+            <h3>Shopping Cart <span class="drawer-badge" id="drawer-item-count">0</span></h3>
+            <button type="button" class="icon-close" id="cart-close" aria-label="Close cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-body" id="cart-items"></div>
+        <div class="drawer-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">$0.00</strong>
+            </div>
+            <p class="cart-note">Demo storefront cart &mdash; no real payment is processed.</p>
+            <button type="button" class="btn btn-primary btn-full" id="checkout-btn">Proceed to Checkout</button>
+            <button type="button" class="btn-text-danger" id="clear-cart-btn">Clear Cart</button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

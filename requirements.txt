@@ -1,0 +1,6 @@
+pandas
+langchain
+langchain-google-genai
+fastapi
+uvicorn
+python-dotenv
